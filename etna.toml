@@ -1,5 +1,6 @@
 name = "stlc-rust"
 language = "Rust"
+strategies = ["proptest", "quickcheck", "hegel"]
 description = "Simply Typed Lambda Calculus property-based testing workload (Rust)."
 
 mutations = [
