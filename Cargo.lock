@@ -309,6 +309,7 @@ checksum = "a1d01941d82fa2ab50be1e79e6714289dd7cde78eba4c074bc5a4374f650dfe0"
 [[package]]
 name = "quickcheck"
 version = "1.0.3"
+source = "git+https://github.com/alpaylan/quickcheck.git?branch=master#687d76561e7b1af849ed3e90f3a5cef8c5b4d825"
 dependencies = [
  "env_logger",
  "erased-serde",

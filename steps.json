@@ -18,7 +18,9 @@
           "command": "${workload_path}/target/release/stlc",
           "args": [
             "${strategy}",
-            "${property}"
+            "${property}",
+            "--seed",
+            "${seed}"
           ],
           "params": [
             "workload_path",
@@ -41,6 +43,22 @@
             "workload_path",
             "property",
             "strategy"
+          ]
+        }
+      }
+    ],
+    "test": [
+      {
+        "Command": {
+          "command": "${workload_path}/target/release/stlc-serialized",
+          "args": [
+            "${inputs}",
+            "${property}"
+          ],
+          "params": [
+            "workload_path",
+            "inputs",
+            "property"
           ]
         }
       }

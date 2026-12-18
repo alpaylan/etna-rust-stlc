@@ -144,6 +144,19 @@ pub fn parse_expr(input: &str) -> Result<Expr, String> {
     sexp_to_expr(&sexp)
 }
 
+/// A test case is one expression. A counterexample reported by `stlc` is
+/// the property's argument tuple, `(e)` for these one-argument properties;
+/// accept that form too, so counterexamples replay as they were reported.
+fn case_expr(sexp: &Sexp) -> Result<Expr, String> {
+    match sexp_to_expr(sexp) {
+        Ok(e) => Ok(e),
+        Err(err) => match sexp {
+            Sexp::List(items) if items.len() == 1 => sexp_to_expr(&items[0]),
+            _ => Err(err),
+        },
+    }
+}
+
 pub fn parse(input: &str) -> Result<Vec<Expr>, String> {
     let tokens = tokenize(input);
     assert!(tokens.len() >= 2 && tokens[0] == "(" && tokens[tokens.len() - 1] == ")");
@@ -153,8 +166,7 @@ pub fn parse(input: &str) -> Result<Vec<Expr>, String> {
     while !rest.is_empty() {
         let (sexp, new_rest) = parse_sexp(rest)?;
         rest = new_rest;
-        let expr = sexp_to_expr(&sexp)?;
-        exprs.push(expr);
+        exprs.push(case_expr(&sexp)?);
     }
 
     Ok(exprs)
